@@ -90,7 +90,8 @@ Here are some useful resources that might help you with your own graduate school
   * [_Applying to STEM PhD programs_](https://github.com/gwisk/gradguide) by George Iskander.
 3. A shared [Google Drive folder](https://drive.google.com/drive/u/0/folders/1eZ1CMG-bZQlPtB6OkduFy0Qq2-uS-mjH) containing SOPs, CVs, and emails to professors collated by NYU psychology and neuroscience PhD students.
 4. Advice on how to reach out to professors you want to work with - [_So, you want to go to grad school?_](https://contemplativemammoth.com/2013/04/08/so-you-want-to-go-to-grad-school-nail-the-inquiry-email/) by Jacquelyn Gill.
-5. Your friends are not your competition! It really helps to have a buddy or a small group of people who are also going through the harrowing PhD application process -- writing an SOP can make you feel like an imposter. So it's good to have people who will give you feedback and keep you motivated as you go through it.
+5. If you are a biologist and think you could benefit from more research experience, here is a [list](https://biointerns.github.io/) of paid internships (some of it might be outdated!)
+6. Your friends are not your competition! It really helps to have a buddy or a small group of people who are also going through the harrowing PhD application process -- writing an SOP can make you feel like an imposter. So it's good to have people who will give you feedback and keep you motivated as you go through it.
 
 -----
 ## **Research Project Organisation**
@@ -204,7 +205,7 @@ On the use of generative AI while learning -
 
 -----
 
-Last updated: 11th June 2026
+Last updated: 30th November 2026
  
 If you know of any cool resources for writing, reading, research, visualisation or anything else you think might interest me - do send it along!
 

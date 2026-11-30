@@ -15,6 +15,9 @@ First, here are some creators who have compiled several great interactive rendit
 * [_neal.fun_](https://neal.fun/) by Neal Agarwal has several fun, interactive games. My favourites are [_Absurd Trolley Problems_](https://neal.fun/absurd-trolley-problems/) and the [_Password Game_](https://neal.fun/password-game/).
 * [_Visual Cinnamon_](https://www.visualcinnamon.com/) by Nadieh Bremer has several delightful illustrations. I really appreciate the color palette and design in [Intangible Cultural Heritage](https://ich.unesco.org/en/dive) for UNESCO
 * [_Complexity Explorables_](https://www.complexity-explorables.org/) by Dirk Brockmann is a collection of interactive explorable explanations of complex systems in biology, physics and methamtics, such as the Vicsek model, opinion dynamics and pulse-coupled oscillators. They're a great resource for teaching when giving an intuition for these models.
+* [_Diagram Chasing_](https://diagramchasing.fun/) by Aman and Vivek. They have several great visualisations of open source data in the Indian context - on climate change, elections, bureaucracy and fun things like that! 
+
+Special shoutout to Toshi Parmar's [Batuk](https://toshi-physics.github.io/projects/)!
 
 <style>
   .grid {
@@ -151,6 +154,11 @@ First, here are some creators who have compiled several great interactive rendit
       description: "By Catherine Tai. A great visualisation of the immense biodiversity of insects and the silent insect apocalypse",
       url: "https://www.reuters.com/graphics/GLOBAL-ENVIRONMENT/INSECT-APOCALYPSE/egpbykdxjvq/",
       placeholder: "/images/blog/vis_insects.png"
+    },
+    {
+      title: "Who is my Neta?",
+      description: "By Aman Bhargava. An easy interactive visualisation of your elected representantive and their profile.",
+      url: "https://diagramchasing.fun/2024/who-is-my-neta"
     },
     {
       title: "Planets of Disparity",

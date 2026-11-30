@@ -12,7 +12,7 @@ My friend Divyansh, introduced me to the idea of [digital gardens](https://www.t
 
 1. [_What is a Feminist Choice?_](https://herenowstudies.com/archive?slug=45&freePost=true) by Rega Jha on her blog, _here/now studies_. Wrestling with choice feminism and how to live when you fall short of your own principles. 
 2. [_Looking for Alice_](https://www.henrikkarlsson.xyz/p/looking-for-alice) by Henrik Karlsson on his blog, _Escaping Flatand_. An incredibly personal article on how he found his partner, Joanna.
-3. [_Listen to Her_](https://shankarraman.in/2020/01/09/listen-to-her/) by T.R. Shankar Raman on his blog, _View from the Elephant Hills_. Raman, an Indian ecologist and conservationist, who has worked on restoring forests in the Western Ghats, read books only by women for an entire year in 2019. 
+3. [_Roots of welfarist vs abolitionist animal rights_](https://sandcastlesblog.substack.com/p/roots-of-welfarist-abolitionist-animal-rights) by Aidan Kankyoku. A fascinating history of approaches in animal rights movement, which made me think about all other movemens.  
 4. [_The Origin of Research University_](https://asteriskmag.substack.com/p/the-origin-of-the-research-university) by Clara Collier - a truly fascinating, informative history of the current model of research universities.
 5. [_Dating like a Savarna_](https://www.theswaddle.com/dating-like-a-savarna) by Ravikant Kisana. An incsisive article on how caste moulds the dating landscape in India.
 
@@ -20,10 +20,20 @@ My friend Divyansh, introduced me to the idea of [digital gardens](https://www.t
 
 #### A list of articles, in order of when I read them - 
 
-Last updated: 10-06-2026
+Last updated: 30-11-2026
 
 ##### 2026
 
+* [_The Serviceberry_](https://emergencemagazine.org/essay/the-serviceberry/) by Robin Wall Kimmerer
+  > _“Store my meat? I store my meat in the belly of my brother,” replied the hunter._
+  
+* [_Meera Nanda, Postcolonial Theory and Hindutva Fascism_](https://theambedkarianchronicle.in/review-and-criticism/meera-nanda-postcolonial-theory-hindutva-fascism) by Arati Kade and Iftikhar Hussain
+* [_Michael Levin's profile_](https://nymag.com/intelligencer/article/biologist-michael-levin-minds.html) by Elizabeth Weil 
+* [_Roots of welfarist vs abolitionist animal rights_](https://sandcastlesblog.substack.com/p/roots-of-welfarist-abolitionist-animal-rights) by Aidan Kankyoku
+* [_Five rules of AI writing_](https://www.aipolicyperspectives.com/p/5-rules-of-ai-writing) by Tom Rachman
+  > _"Human writings are an improved version of human beings. By escaping the confines of your skull, by pausing time, by revising what you’d blurt, you craft what you mean to mean."_
+
+* [_What makes art great_](https://nabeelqu.co/what-makes-art-great) by Nabeel S. Qureshi
 * [_'You must, in some sense, go mad with literature'_](https://scroll.in/article/1093041/you-must-in-some-sense-go-mad-with-literature-writer-vivek-shanbhag) an interview with Vivek Shanbhag
 * [_Who Really Benefits from Welfare Transfers?_](https://www.theindiaforum.in/economy/who-really-benefits-welfare-transfers) by Dwaipayan Bhattacharya
   > _"Where the state compensates for capital’s failure to pay living wages, the real labharthis (beneficieries) of this political economy are not the recipients of freebies at all. They are the alliance of concentrated wealth and political power — a system of crony capitalism in which corporate accumulators and crafty demagogues converge to convert modest welfare into spectacles of benevolence, while quietly guarding a regime of hyper-accumulation amid deepening inequality."_
@@ -34,8 +44,10 @@ Last updated: 10-06-2026
 * [_What is a Feminist Choice?_](https://herenowstudies.com/archive?slug=45&freePost=true) by Rega Jha
   > _"You should stay in that unease for a while—in that gorgeous, lush tension between yearning and knowing better; yearning despite knowing better. You should argue against your desires, interrogate them, hold them against the light, see what they have to say about their own origins. And should you give in, you should do so with honesty, with self-possession, with clarity of thought, with clarity of language. You are, there’s no question, strong enough to bear your own contradictions. You are, after all, a feminist woman."_
 
+<!--
 * [_Why don't Indians read for pleasure_](https://www.theculturecafe.in/p/why-dont-indians-read-for-pleasure) by Anurag Minus Verma 
   > _"Indians do read for pleasure, but they also read anxiously, strategically, and sometimes secretly. They read in languages that rarely enter metropolitan surveys. They read on cheap paper and cracked phone screens, often because income does not allow even the small pleasure of changing a new tempered glass."_
+-->
 
 * [_I keep making the mistake of going on hikes_](https://quirinebrouwer.substack.com/p/i-keep-making-the-mistake-of-going) by Quirine Brouwer
 * [_My mind is open but my heart is closed_](https://vikramshah.substack.com/p/my-mind-is-open-but-my-heart-is-closed) by Vikram Shah
