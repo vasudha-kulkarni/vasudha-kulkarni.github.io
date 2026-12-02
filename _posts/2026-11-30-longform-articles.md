@@ -6,19 +6,159 @@ color: secondary
 description: A collection of articles I have really enjoyed, those that I want to keep going back to.
 ---
 
-My friend Divyansh, introduced me to the idea of [digital gardens](https://www.technologyreview.com/2020/09/03/1007716/digital-gardens-let-you-cultivate-your-own-little-bit-of-the-internet/) -- a digital garden is your corner of the internet, a place for you to explore and write about what interests you, just because it interests you ([here](https://amandapinsker.com/reading), [here](https://notes.andymatuschak.org/About_these_notes) and [here](https://highlights.melanie-richards.com/) are some really creative digital gardens!). I fell in love with the idea immediately. While other bloggers have done wonderful things with this idea, I just wanted to create a digital garden of all the longform articles I've enjoyed and loved. I truly enjoy reading good writing, especially when the author is narrating a story. And when I read a great article on the web, I tend to bookmark it, send it to myself on email or share it with my friends. But ultimately, they end up being scattered across platforms. So, this blog is a collection of all the longform articles I've loved, those that I want to keep going back to. Let me know which one you liked best!
+Divyansh introduced me to the idea of [digital gardens](https://www.technologyreview.com/2020/09/03/1007716/digital-gardens-let-you-cultivate-your-own-little-bit-of-the-internet/) -- a digital garden is your corner of the internet, a place for you to explore and write about what interests you, just because it interests you ([here](https://amandapinsker.com/reading), [here](https://notes.andymatuschak.org/About_these_notes) and [here](https://highlights.melanie-richards.com/) are some really creative digital gardens!). I fell in love with the idea immediately. While other bloggers have done wonderful things with this idea, I just wanted to create a digital garden of all the longform articles I've enjoyed and loved. I truly enjoy reading good writing, especially when the author is narrating a story. And when I read a great article on the web, I tend to bookmark it, send it to myself on email or share it with my friends. But ultimately, they end up being scattered across platforms. So, this blog is a collection of all the longform articles I've loved, those that I want to keep going back to. Let me know which one you liked best!
 
-#### Top 5 Recommendations
+### Top 5 Recommendations
 
 1. [_What is a Feminist Choice?_](https://herenowstudies.com/archive?slug=45&freePost=true) by Rega Jha on her blog, _here/now studies_. Wrestling with choice feminism and how to live when you fall short of your own principles. 
 2. [_Looking for Alice_](https://www.henrikkarlsson.xyz/p/looking-for-alice) by Henrik Karlsson on his blog, _Escaping Flatand_. An incredibly personal article on how he found his partner, Joanna.
-3. [_Roots of welfarist vs abolitionist animal rights_](https://sandcastlesblog.substack.com/p/roots-of-welfarist-abolitionist-animal-rights) by Aidan Kankyoku. A fascinating history of approaches in animal rights movement, which made me think about all other movemens.  
+3. [_Roots of welfarist vs abolitionist animal rights_](https://sandcastlesblog.substack.com/p/roots-of-welfarist-abolitionist-animal-rights) by Aidan Kankyoku. A fascinating analysis of approaches in animal rights movement, which made me think about all other movements.  
 4. [_The Origin of Research University_](https://asteriskmag.substack.com/p/the-origin-of-the-research-university) by Clara Collier - a truly fascinating, informative history of the current model of research universities.
-5. [_Dating like a Savarna_](https://www.theswaddle.com/dating-like-a-savarna) by Ravikant Kisana. An incsisive article on how caste moulds the dating landscape in India.
+5. [_Dating like a Savarna_](https://www.theswaddle.com/dating-like-a-savarna) by Ravikant Kisana. An incisive article on how caste moulds the dating landscape in India.
 
--------
+<div style="height: 1.5em;"></div>
+-----------------
+<div style="height: 1.5em;"></div>
 
-#### A list of articles, in order of when I read them - 
+### Explore the articles 
+
+Hover over the nodes to find the articles that pique your interest and click on them to go to the site.
+
+<div id="graph" style="width:100%; height:500px; border:1px solid #eee; border-radius:8px; overflow:hidden;"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+<script>
+  const container = document.getElementById("graph");
+  const width = container.clientWidth;
+  const height = container.clientHeight;
+
+  fetch("{{ site.baseurl }}/files/articles.json")
+    .then(r => r.json())
+    .then(articles => {
+      // Collect unique tags and assign each one a colour
+      const tags = [...new Set(articles.flatMap(a => a.tags))];
+      const color = d3.scaleOrdinal(d3.schemeTableau10).domain(tags);
+
+      // One node per tag, one node per article
+      const nodes = [
+        ...tags.map(t => ({ id: "tag:" + t, type: "tag", label: t })),
+        ...articles.map((a, i) => ({ id: "article:" + i, type: "article", label: a.title, url: a.url }))
+      ];
+
+      // One link from each article to each of its tags
+      const links = articles.flatMap((a, i) =>
+        a.tags.map(t => ({ source: "article:" + i, target: "tag:" + t }))
+      );
+
+      // Count how many articles link to each tag
+      const linkCount = {};
+      links.forEach(l => {
+        linkCount[l.target] = (linkCount[l.target] || 0) + 1;
+      });
+
+      // Scale tag radius between 8 and 24 based on the largest count
+      const maxCount = Math.max(1, ...Object.values(linkCount));
+      const tagRadius = d3.scaleSqrt()
+        .domain([1, maxCount])
+        .range([7, 16]);
+
+      const svg = d3.select(container).append("svg")
+        .attr("width", "100%")
+        .attr("height", "100%")
+        .attr("viewBox", [0, 0, width, height]);
+
+      const sim = d3.forceSimulation(nodes)
+        .force("link", d3.forceLink(links).id(d => d.id).distance(45).strength(0.5))
+        .force("charge", d3.forceManyBody().strength(d => d.type === "tag" ? -350 : -30))
+        .force("x", d3.forceX(width / 2).strength(0.04))
+        .force("y", d3.forceY(height / 2).strength(0.06))
+        .force("collide", d3.forceCollide(d =>
+          d.type === "tag" ? tagRadius(linkCount[d.id] || 1) + 8 : 8
+        ))
+        .alphaDecay(0.01);
+
+      const link = svg.append("g")
+        .attr("stroke", "#ccc")
+        .attr("stroke-opacity", 0.5)
+        .selectAll("line")
+        .data(links)
+        .join("line");
+
+      const node = svg.append("g")
+        .selectAll("g")
+        .data(nodes)
+        .join("g")
+        .call(drag(sim))
+        .on("mouseover", (event, d) => {
+          if (d.type === "article") d3.select(event.currentTarget).select(".label").style("opacity", 1);
+        })
+        .on("mouseout", (event, d) => {
+          if (d.type === "article") d3.select(event.currentTarget).select(".label").style("opacity", 0);
+        })
+        .on("click", (event, d) => {
+          if (d.type === "article") window.open(d.url, "_blank", "noopener");
+        });
+
+      node.append("circle")
+        .attr("r", d => d.type === "tag" ? tagRadius(linkCount[d.id] || 1) : 5)
+        .attr("fill", d => d.type === "tag" ? color(d.label) : "#999")
+        .attr("cursor", d => d.type === "article" ? "pointer" : "default");
+
+      node.append("text")
+        .attr("class", "label")
+        .attr("fill", "currentColor")
+        .attr("text-anchor", "middle")
+        .attr("dy", d => d.type === "tag" ? -(tagRadius(linkCount[d.id] || 1) + 4) : -9)
+        .attr("font-size", d => d.type === "tag" ? 13 : 11)
+        .attr("font-weight", d => d.type === "tag" ? "bold" : "normal")
+        .style("opacity", d => d.type === "tag" ? 1 : 0)
+        .style("pointer-events", "none")
+        .text(d => d.label);
+
+      sim.on("tick", () => {
+        // Keep nodes inside the visible area
+        nodes.forEach(d => {
+          d.x = Math.max(50, Math.min(width - 50, d.x));
+          d.y = Math.max(30, Math.min(height - 20, d.y));
+        });
+
+        link
+          .attr("x1", d => d.source.x)
+          .attr("y1", d => d.source.y)
+          .attr("x2", d => d.target.x)
+          .attr("y2", d => d.target.y);
+
+        node.attr("transform", d => `translate(${d.x},${d.y})`);
+      });
+    });
+
+  // Lets the user drag nodes around, as in Obsidian
+  function drag(sim) {
+    return d3.drag()
+      .on("start", (event, d) => {
+        if (!event.active) sim.alphaTarget(0.3).restart();
+        d.fx = d.x;
+        d.fy = d.y;
+      })
+      .on("drag", (event, d) => {
+        d.fx = event.x;
+        d.fy = event.y;
+      })
+      .on("end", (event, d) => {
+        if (!event.active) sim.alphaTarget(0);
+        d.fx = null;
+        d.fy = null;
+      });
+  }
+</script>
+
+<small> _This visualisation is inspired from Obsidian's interactive graph of notes. The code was created using Claude (Anthropic) in Dec 2026._ </small>
+
+<div style="height: 1.5em;"></div>
+-----------------
+<div style="height: 1.5em;"></div>
+
+### A list of articles, in order of when I read them - 
 
 Last updated: 30-11-2026
 
@@ -85,14 +225,16 @@ Last updated: 30-11-2026
   > _"As far as I know, the family’s temple — that has for decades provided solace and adequate space for worship of Ram and Sita — had been built without any conflict or need to dispute with any other community."_
 
 * [_How Caste Smells_ ](https://behanbox.com/2024/04/02/how-caste-smells-notes-from-a-south-asian-beauty-salon-in-london/) : _Notes From A South-Asian Beauty Salon in London_ by Nandita Dutta
+
 <!--
 * [_The Quality Control Interview for Big Classes_](http://bactra.org/weblog/2024/03/23/) by Cosma Rohilla Shalizi
 * [_AWOL from Academics_](https://www.harvardmagazine.com/2024/03/university-people-the-undergraduate-balance) by Aden Barton
 -->
+
 * [_On limitations that hide your blindspot_](https://www.henrikkarlsson.xyz/p/limitatons) by Henrik Karlsson and Johanna Wiberg
   > _"But there was also a deeper mental shift for me. I transferred my loyalty away from the thing in front of me and toward what I could achieve."_
 
-* [_The Future of Friendships in the Age of Opinions_](https://bymanujoseph.com/2024/02/02/the-future-of-friendships-in-the-age-of-opinions/) by Manu Joseph
+* [_The Future of Friendships in the Age of Opinions_](https://www.livemint.com/opinion/online-views/vexed-the-future-of-friendships-in-the-age-of-opinions-11706455303713.html) by Manu Joseph
 * [_Economic Ornithology_](https://birdhistory.substack.com/p/economic-ornithology) by Robert Francis
 * [_A National Evil_](https://www.lrb.co.uk/the-paper/v45/n23/jonah-goodman/a-national-evil) by Jonah Goodman
 * [_Looking for Alice_](https://www.henrikkarlsson.xyz/p/looking-for-alice) by Henrik Karlsson
@@ -113,12 +255,14 @@ Last updated: 30-11-2026
 * [_Platonic_](https://fiftytwo.in/story/platonic/) by Prachi Pinglay-Plumber
 * [_My grandmother's indulgent recipes show how Indian women express their love_](https://www.theguardian.com/lifeandstyle/2023/feb/19/my-grandmothers-indulgent-recipes-show-how-indian-women-express-their-love) by Anindita Ghose
 * [_Eye in the Sky_](https://www.darknlight.com/projects/eye-in-the-sky/) by Anisha Jayadevan
+
 <!--
   > _"As I watched the Blue Tiger Moth caterpillar languidly moving up a plant in my husband’s ancestral house in Kasargod, I heard my mother-in-law in the kitchen, cooking breakfast for the rest of the family. Before my husband and I went in to help her, I wondered how women burdened with care-giving find the time and support to access public spaces and observe the wondrous strategies of butterflies to escape predation—when the predator named patriarchy is still very much at large."_
 
 * [_Indira Gandhi_](http://shankarraman.in/2022/06/15/indira-gandhi-one-earth-one-environment-one-humanity/) : _One earth, One environment, One humanity_ by T.R. Shankar Raman
  * [_We need a multi-pronged approach to end child marriage_](https://indianexpress.com/article/opinion/columns/child-marriage-education-covid-pandemic-7639949/) by Uma Mahadevan Dasgupta
 -->
+
 * [_Studying the Antlion Taught Me How to be Human_](https://magazine.catapult.co/column/stories/ambika-kamath-studying-antlion-taught-me-how-to-be-human-behavioral-ecology-science-nature) by Ambika Kamath
   > _"I eventually came to understand that, as a behavioral ecologist, I was asking of the natural world the very questions I was too scared to ask of myself and those around me. I had so many questions about how to exist in this world, and it seemed impossible that a single organism could hold all the answers. Rather, I found that different creatures hold the keys to different doors, with each door leading away from a different difficult situation. After all, any living creature on this planet has an evolutionary history exactly as long as the evolutionary history of any other living creature, stretching billions of years between the moment when life began and right now."_
 
